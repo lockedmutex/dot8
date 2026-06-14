@@ -6,6 +6,7 @@ pkgs.mkShell {
 
   buildInputs = [
     pkgs.raylib
+    pkgs.libdecor
 
     # OpenGL / Vulkan
     pkgs.libGL
@@ -13,11 +14,11 @@ pkgs.mkShell {
     pkgs.vulkan-headers
 
     # X11
-    pkgs.xorg.libX11
-    pkgs.xorg.libXcursor
-    pkgs.xorg.libXi
-    pkgs.xorg.libXinerama
-    pkgs.xorg.libXrandr
+    pkgs.libx11
+    pkgs.libxcursor
+    pkgs.libxi
+    pkgs.libxinerama
+    pkgs.libxrandr
 
     # Wayland
     pkgs.wayland

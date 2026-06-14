@@ -12,6 +12,14 @@ public static class Program
             return;
         }
 
-        Emulator.Run(args[0]);
+        try
+        {
+            Emulator.Run(args[0]);
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"Error: {e.Message}");
+            Console.WriteLine(e.StackTrace);
+        }
     }
 }

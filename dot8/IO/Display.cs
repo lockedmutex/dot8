@@ -5,7 +5,7 @@ namespace dot8.IO;
 
 public static class Emulator
 {
-    private const int Scale         = 10;
+    private const int Scale = 20;
     private const int TicksPerFrame = 10;
 
     private static readonly int WindowWidth  = (int)Constants.ScreenWidth  * Scale;
@@ -32,6 +32,11 @@ public static class Emulator
         }
 
         // Init Raylib
+        if (Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") != null)
+        {
+            Raylib.SetConfigFlags(ConfigFlags.UndecoratedWindow); // Wasnt working without this.
+        }
+        
         Raylib.InitWindow(WindowWidth, WindowHeight, "dot8 - CHIP-8 Emulator");
         Raylib.InitAudioDevice();
         Raylib.SetTargetFPS(60);
