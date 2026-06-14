@@ -332,18 +332,16 @@ public struct Processor
         }
     }
 
+    public event Action? OnBeep;
+
     public void TickTimers()
     {
-        if (DelayTimer > 0)
-        {
-            DelayTimer--;
-        }
+        if (DelayTimer > 0) DelayTimer--;
+
         if (SoundTimer > 0)
         {
             if (SoundTimer == 1)
-            {
-                // Play Beep, TODO
-            }
+                OnBeep?.Invoke();
             SoundTimer--;
         }
     }
@@ -367,6 +365,18 @@ public struct Processor
         }
 
         return ProcessorStack.Pop();
+    }
+
+    // Public Interface:
+    public bool[] GetDisplay() => Screen;
+
+    public void KeyPress(int key) => Keys[key] = true;
+
+    public void KeyRelease(int key) => Keys[key] = false;
+
+    public void LoadRom(byte[] rom)
+    {
+        Array.Copy(rom, 0, Ram, Constants.ExecStartAddress, rom.Length);
     }
 
 }
